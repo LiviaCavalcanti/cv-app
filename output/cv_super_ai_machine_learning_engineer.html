@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lívia Cavalcanti — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #111111;
+      --ink-2: #3a3a3a;
+      --ink-3: #707070;
+      --rule: #d8d2c8;
+      --accent: #8b2635;
+      --bg: #f8f5f0;
+      --paper: #ffffff;
+      --mono: 'DM Mono', monospace;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { background: var(--bg); }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .cv-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 2px 40px rgba(0,0,0,0.09);
+    }
+
+    /* ── Header ── */
+    .cv-header {
+      padding: 3.5rem 3.5rem 2.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .name {
+      font-family: var(--serif);
+      font-size: 3.4rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .title-line {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 0.55rem;
+    }
+
+    .contact-line {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+    .contact-line a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-line a:hover { color: var(--accent); border-color: var(--accent); }
+    .dot { color: var(--rule); }
+
+    .lang-line {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+
+    .target-note {
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      background: #f4ede3;
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* ── Body layout ── */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      min-height: 0;
+    }
+
+    .main-col {
+      padding: 2.5rem 3.5rem 3rem 3.5rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .side-col {
+      padding: 2.5rem 2rem 3rem;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 2.5rem; }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── Summary ── */
+    .summary {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--ink-2);
+    }
+
+    /* ── Role ── */
+    .role { margin-bottom: 1.8rem; }
+    .role:last-child { margin-bottom: 0; }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .role-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .role-company {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      margin-top: 0.1rem;
+    }
+
+    .role-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .role-period {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+
+    .role-location {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-top: 0.15rem;
+    }
+
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullets li {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.2rem;
+    }
+
+    .bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+      font-size: 0.75rem;
+      top: 0.05rem;
+    }
+
+    /* ── Education ── */
+    .edu-entry { margin-bottom: 1.4rem; }
+    .edu-notes {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    /* ── Sidebar: skills ── */
+    .skill-row {
+      margin-bottom: 1rem;
+    }
+
+    .skill-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-items {
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    /* ── Projects ── */
+    .project { margin-bottom: 1.4rem; }
+
+    .project-name {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-desc {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--ink-3);
+      margin-bottom: 0.4rem;
+    }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+    .tech-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--accent);
+      background: #f4ede3;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; padding: 0; }
+      .cv-wrap { box-shadow: none; }
+      .target-note { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .cv-body { grid-template-columns: 1fr; }
+      .main-col { border-right: none; border-bottom: 1px solid var(--rule); padding: 2rem 1.5rem; }
+      .side-col { padding: 1.5rem; }
+      .cv-header { padding: 2rem 1.5rem; }
+      .name { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrap">
+
+    <header class="cv-header">
+      <div class="name">Lívia Cavalcanti</div>
+      <div class="title-line">AI Engineer</div>
+      <div class="contact-line"><a href="mailto:liviacavalcantibj@gmail.com">liviacavalcantibj@gmail.com</a> <span class='dot'>·</span> <a href="https://linkedin.com/in/livia-cavalcanti" target="_blank">linkedin.com/in/livia-cavalcanti</a> <span class='dot'>·</span> <a href="https://github.com/liviacavalcanti" target="_blank">github.com/liviacavalcanti</a> <span class='dot'>·</span> Munich, Germany</div>
+      <div class="lang-line">Portuguese (native) · English (fluent) · German (B1) · French (C1)</div>
+      <div class="target-note">Adapted for <strong>SUPER.AI</strong> — Machine Learning Engineer · 2026-05-24</div>
+    </header>
+
+    <div class="cv-body">
+      <main class="main-col">
+
+        <section class="section">
+          <div class="section-title">Profile</div>
+          <p class="summary">Machine Learning Engineer with 4+ years of experience in building and deploying production AI workloads, specializing in NLP pipelines and scalable data infrastructure. Proficient in Python, MLOps, and cloud-native architectures (AWS, GCP). Skilled in local testing using Jupyter Notebook, integrating AI cloud solutions, and fine-tuning Large Language Models (LLMs) for large-scale use cases. Committed to delivering high-quality output for global customers and developing software that meets the demands of high-load customer workloads. Collaborative and humble team player.</p>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Experience</div>
+          
+        <div class="role">
+          <div class="role-header">
+            <div class="role-left">
+              <div class="role-title">Working Student — Applied GenAI for Developer Experience</div>
+              <div class="role-company">Siemens AG</div>
+            </div>
+            <div class="role-right">
+              <div class="role-period">Sep 2024 – Present</div>
+              <div class="role-location">Munich, Germany</div>
+            </div>
+          </div>
+          <ul class="bullets"><li>Accelerated AI workload deployment for enterprise clients by developing and integrating a code-review assistant into GitLab, reducing review time by approximately 90%</li>
+<li>Streamlined production workload management through the creation of an automated ETL pipeline for data ingestion, preprocessing, and indexing of technical documents</li>
+<li>Improved Python code deployment efficiency by deploying containers (e.g., Docker) for AI applications</li>
+<li>Enhanced AI cloud solution adaptability to large-scale use cases with RAG, prompt optimization, and context engineering in an internal LLM assistant</li>
+<li>Boosted AI model performance evaluation with a custom library based on the LLM-as-a-judge method</li>
+<li>Reduced hallucination rates and improved answer relevance of Large Language Models (LLMs) through iterative refinement of the retrieval pipeline</li>
+<li>Familiarity with Jupyter Notebook for local testing of AI workloads</li></ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div class="role-left">
+              <div class="role-title">ML Engineer</div>
+              <div class="role-company">VTEX</div>
+            </div>
+            <div class="role-right">
+              <div class="role-period">January 2022 – April 2024</div>
+              <div class="role-location">Remote (Brazil)</div>
+            </div>
+          </div>
+          <ul class="bullets"><li>Optimized AI workloads for enterprise clients by reducing anomaly-detection time in sales processes from hours to one minute using unsupervised statistical models and serverless ML pipelines.</li>
+<li>Enhanced quality output of AI tasks by achieving 92% anomaly-detection accuracy with an observability tool based on time-series forecasting.</li>
+<li>Deployed Python code to containers (e.g., Docker) and integrated AI cloud solutions for large-scale use cases, including fine-tuning Large Language Models (LLMs).</li>
+<li>Developed end-to-end data pipelines using Infrastructure as Code (IaC), implementing Medallion-architecture ETL pipelines and creating analytical tables and views in the data lake.</li>
+<li>Boosted delivery coverage by 15% through multilingual NLU models based on BERT and CRF, integrated within a messaging-based order-taking application.</li>
+<li>Set up AWS stack for models training and deployment with automated CI/CD, achieving a 99% success rate in auto-completed shopping carts.</li></ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div class="role-left">
+              <div class="role-title">Data Engineer</div>
+              <div class="role-company">VTEX</div>
+            </div>
+            <div class="role-right">
+              <div class="role-period">January 2020 – December 2022</div>
+              <div class="role-location">Remote (Brazil)</div>
+            </div>
+          </div>
+          <ul class="bullets"><li>Optimized AI workloads for enterprise clients by reducing query latency by 76%, resulting in improved performance and potential cost savings.</li>
+<li>Designed and implemented a large-scale distributed SQL database optimized for read operations, demonstrating expertise in data management.</li>
+<li>Fine-tuned and deployed Large Language Models (LLMs), showcasing proficiency in machine learning engineering.</li>
+<li>Developed a load simulation system using AWS CLI and boto3 SDK, which can be adapted to perform prompt engineering for customer use cases.</li>
+<li>Integrated cloud solutions and optimized search engine configurations, reducing expenses by 40%.</li>
+<li>Proficient in deploying Python code to containers (e.g., Docker). Familiar with local testing tools like Jupyter Notebook.</li></ul>
+        </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Education</div>
+          
+        <div class="edu-entry">
+          <div class="role-header">
+            <div class="role-left">
+              <div class="role-title">M.Sc. Data Engineering &amp; Analytics</div>
+              <div class="role-company">Technical University of Munich (TUM)</div>
+            </div>
+            <div class="role-right">
+              <div class="role-period">April 2024 – Present</div>
+            </div>
+          </div>
+          <div class="edu-notes">Thesis: Automated Vulnerability Detection and Patching via Code Property Graph Embeddings and RAG</div>
+        </div>
+
+        <div class="edu-entry">
+          <div class="role-header">
+            <div class="role-left">
+              <div class="role-title">B.Sc. Computer Science</div>
+              <div class="role-company">Federal University of Campina Grande (UFCG)</div>
+            </div>
+            <div class="role-right">
+              <div class="role-period">Jun 2016 – June 2021</div>
+            </div>
+          </div>
+          <div class="edu-notes">GPA 8.7/10 — Dean&#x27;s List 2020, 2021</div>
+        </div>
+        </section>
+
+      </main>
+
+      <aside class="side-col">
+
+        <section class="section">
+          <div class="section-title">Skills</div>
+          
+            <div class="skill-row">
+              <span class="skill-label">AI / ML</span>
+              <span class="skill-items">LLMs · NLP · Fine-tuning · MLOps · FAISS · PyTorch</span>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-label">Data Engineering</span>
+              <span class="skill-items">Apache Airflow · dbt · Apache Spark · Kafka · Snowflake · AWS Glue · Athena</span>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-label">Cloud &amp; Infra</span>
+              <span class="skill-items">AWS (S3, SageMaker, Lambda, EC2) · GCP · Docker · Kubernetes · Terraform</span>
+            </div>
+
+            <div class="skill-row">
+              <span class="skill-label">Languages &amp; Tools</span>
+              <span class="skill-items">Python · SQL · Bash · FastAPI · PostgreSQL · MLflow · GitHub Actions · LangChain</span>
+            </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Projects</div>
+          
+        <div class="project">
+          <div class="project-name">graph-rag: Vulnerability Detection via CPG Embeddings</div>
+          <div class="project-desc">Research pipeline parsing C/C++ functions with Joern, computing graph diffs between vulnerable/patched pairs, embedding subgraphs with NetLSD/WL kernels, and indexing via FAISS+HNSW for retrieval-augmented patch generation.</div>
+          <div class="tech-tags"><span class="tech-tag">Python</span> <span class="tech-tag">Joern</span> <span class="tech-tag">FAISS</span> <span class="tech-tag">HNSW</span> <span class="tech-tag">NetworkX</span> <span class="tech-tag">LangChain</span></div>
+        </div>
+
+        <div class="project">
+          <div class="project-name">AI-Powered CV Optimization Pipeline</div>
+          <div class="project-desc">LangGraph + FastAPI system with ChromaDB for semantic job description retrieval, section-level CV rewriting via local Ollama, and iterative refinement loop with quality scoring.</div>
+          <div class="tech-tags"><span class="tech-tag">Python</span> <span class="tech-tag">LangChain</span> <span class="tech-tag">LangGraph</span> <span class="tech-tag">FastAPI</span> <span class="tech-tag">ChromaDB</span> <span class="tech-tag">Ollama</span></div>
+        </div>
+        </section>
+
+      </aside>
+    </div>
+
+  </div>
+</body>
+</html>

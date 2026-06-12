@@ -1,0 +1,111 @@
+{
+    "personal": {
+      "name": "Lívia Cavalcanti",
+      "title": "AI Engineer",
+      "email": "liviacavalcantibj@gmail.com",
+      "linkedin": "linkedin.com/in/livia-cavalcanti",
+      "github": "github.com/liviacavalcanti",
+      "location": "Munich, Germany",
+      "languages": ["Portuguese (native)", "English (fluent)", "German (B1)", "French (C1)"]
+    },
+    "summary": "AI/ML Engineer and Data professional with 4+ years of experience building production RAG systems, NLP pipelines, and scalable data infrastructure. Currently completing an M.Sc. in Data Engineering & Analytics at TU Munich. Strong background in Python, GenAI, MLOps, and cloud-native architectures (AWS, GCP). Passionate about bringing research-grade LLM capabilities to real-world products.",
+    "experience": [
+      {
+        "id": "siemens_ws",
+        "company": "Siemens AG",
+        "title": "Working Student — Applied GenAI for Developer Experience",
+        "location": "Munich, Germany",
+        "period": "Sep 2024 – Present",
+        "bullets": [
+          "Development of a code-review assistant integrated into GitLab to support developers daily",
+          "The code-review process was tedious and could take up to 14 hours.",
+          "Developed an internal LLM assistant with RAG, prompt optimization, and context engineering. Reduced hallucination rates and improved answer relevance through iterative refinement of the retrieval pipeline.",
+          "Built an automated ETL pipeline for data ingestion, preprocessing, and indexing of technical documents.",
+          "Designed and developed a performance-evaluation library for LLM applications (based on the LLM-as-a-judge method).",
+          "Reduced code-review request validation time by approximately 90%."
+        ]
+      },
+      {
+        "id": "vtex_ml",
+        "company": "VTEX",
+        "title": "ML Engineer",
+        "location": "Remote (Brazil)",
+        "period": "January 2022 – April 2024",
+        "bullets": [
+          "An anomaly detection issue affecting the sales process of a labor-intensive e-commerce platform, taking several hours​",
+          "Designed an observability tool based on time-series forecasting and unsupervised statistical models, achieving 92% anomaly-detection accuracy.​",
+          "Implemented a full serverless ML pipeline using Infrastructure as Code (IaC): ingestion, cleaning, storage, training, and inference.​",
+          "Reduced anomaly-detection time in the sales process to one minute.​",
+          "Faulty sales process due to false negatives in logistics coverage requests​",
+          "Developed an end-to-end data pipeline: requirements gathering, modeling, and implementation of a Medallion-architecture ETL pipeline; creation of analytical tables and views in the data lake.​",
+          "Built descriptive analytics for routing data using Power BI.​",
+          "Improved delivery coverage by 15% in the beta phase.​",
+          "Development of a messaging-based order-taking application with multilingual intent understanding and accurate product-request identification​",
+          "Developed multilingual NLU models based on BERT and a CRF model for NER.​",
+          "Set up an AWS stack for models training and deployment with automated CI/CD.​",
+          "Achieved a 99% success rate in auto-completed shopping carts."
+        ]
+      },
+      {
+        "id": "vtex_de",
+        "company": "VTEX",
+        "title": "Data Engineer",
+        "location": "Remote (Brazil)",
+        "period": "January 2020 – December 2022",
+        "bullets": [
+          "Critical optimization flaw in the payment system database to prevent complete outages​",
+          "Designed a 17-TB distributed SQL database optimized for read operations.​",
+          "Reduced client-query latency by 76% and cut compute capacity requirements by 50%, resulting in direct cost savings.​",
+          "Summary of main project: 40% reduction in expenses through search engine configuration optimization. Creation of a load simulation system developed with boto3 SDK and AWS CLI."
+        ]
+      },
+      {
+        "id": "lsd",
+        "company": "Distributed Systems Laboratory​",
+        "title": "Research Data Scientist",
+        "location": "Brazil",
+        "period": "August 2017 to December 2020",
+      "bullets": [ 
+        "Project: Low accuracy of surveillance systems at the Federal University of Campina Grande​",
+        "Fine-tuned the YOLOv3 model and applied transfer learning to YOLO Tiny for real-time object detection and classification on the edge, achieving 86% accuracy.​",
+        "Project: Optimization of students’ academic paths based on their aptitudes​",
+        "Developed a recommendation system using an ensemble of Machine Learning models.​",
+        "Achieved 88% accuracy in academic recommendations.​"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Technical University of Munich (TUM)",
+        "degree": "M.Sc. Data Engineering & Analytics",
+        "period": "April 2024 – Present",
+        "notes": "Thesis: Automated Vulnerability Detection and Patching via Code Property Graph Embeddings and RAG"
+      },
+      {
+        "institution": "Federal University of Campina Grande (UFCG)",
+        "degree": "B.Sc. Computer Science",
+        "period": "Jun 2016 – June 2021",
+        "notes": "GPA 8.7/10 — Dean's List 2020, 2021"
+      }
+    ],
+    "projects": [
+      {
+        "id": "graph_rag",
+        "name": "graph-rag: Vulnerability Detection via CPG Embeddings",
+        "description": "Research pipeline parsing C/C++ functions with Joern, computing graph diffs between vulnerable/patched pairs, embedding subgraphs with NetLSD/WL kernels, and indexing via FAISS+HNSW for retrieval-augmented patch generation.",
+        "tech": ["Python", "Joern", "FAISS", "HNSW", "NetworkX", "LangChain"]
+      },
+      {
+        "id": "cv_optimizer",
+        "name": "AI-Powered CV Optimization Pipeline",
+        "description": "LangGraph + FastAPI system with ChromaDB for semantic job description retrieval, section-level CV rewriting via local Ollama, and iterative refinement loop with quality scoring.",
+        "tech": ["Python", "LangChain", "LangGraph", "FastAPI", "ChromaDB", "Ollama"]
+      }
+    ],
+    "skills": {
+      "ai_ml": ["LLMs", "RAG", "NLP", "Fine-tuning", "MLOps", "LangChain", "LangGraph", "Ollama", "FAISS", "scikit-learn", "PyTorch"],
+      "data_engineering": ["Apache Airflow", "dbt", "Apache Spark", "Kafka", "Snowflake", "AWS Glue", "Athena"],
+      "cloud_infra": ["AWS (S3, SageMaker, Lambda, EC2)", "GCP", "Docker", "Kubernetes", "Terraform"],
+      "languages_tools": ["Python", "SQL", "Bash", "FastAPI", "PostgreSQL", "MLflow", "GitHub Actions"]
+    }
+  }
