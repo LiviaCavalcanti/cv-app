@@ -1,0 +1,59 @@
+{
+  "name": "Report due application follow-ups",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */3 * * *"
+            }
+          ]
+        }
+      },
+      "id": "960a31cf-eaab-4a4f-b1ec-68806a7bcfad",
+      "name": "Every 3 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, company, title, job_url, applied_at, next_follow_up_at, now() - next_follow_up_at AS overdue_by FROM job_applications WHERE status = 'applied' AND next_follow_up_at IS NOT NULL AND next_follow_up_at <= now() ORDER BY next_follow_up_at;",
+        "options": {}
+      },
+      "id": "d842ae0a-8f1a-435c-a350-7df15ee91e24",
+      "name": "List follow-ups due",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 3 hours": {
+      "main": [
+        [
+          {
+            "node": "List follow-ups due",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Paris",
+    "executionOrder": "v1"
+  },
+  "versionId": "70618a92-e3ca-40e1-a1de-2042bd652597"
+}

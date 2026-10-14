@@ -1,0 +1,59 @@
+{
+  "name": "Reject applications without interview",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */3 * * *"
+            }
+          ]
+        }
+      },
+      "id": "ad60122c-d3eb-428f-9aaa-50caedba52a4",
+      "name": "Every 3 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH policy AS (SELECT value::INTEGER AS days FROM application_settings WHERE key = 'reject_after_days_without_interview') UPDATE job_applications AS application SET status = 'rejected', status_updated_at = now(), rejection_reason = format('No interview recorded within %s days of applying', policy.days) FROM policy WHERE application.status = 'applied' AND application.applied_at IS NOT NULL AND application.applied_at <= now() - make_interval(days => policy.days) AND NOT EXISTS (SELECT 1 FROM application_interviews AS interview WHERE interview.application_id = application.id) RETURNING application.id, application.company, application.title, application.applied_at, application.rejection_reason;",
+        "options": {}
+      },
+      "id": "4f2d71c6-72b8-4146-9391-86c6c979367e",
+      "name": "Move overdue applications to rejected",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 3 hours": {
+      "main": [
+        [
+          {
+            "node": "Move overdue applications to rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Paris",
+    "executionOrder": "v1"
+  },
+  "versionId": "63bc037c-d981-4786-aedb-93748b3871d3"
+}

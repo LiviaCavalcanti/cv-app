@@ -1,0 +1,112 @@
+{
+  "name": "Ingest configured job feeds",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */3 * * *"
+            }
+          ]
+        }
+      },
+      "id": "b7e399b0-80ef-4712-9f0b-2d0691a8a2d3",
+      "name": "Every 3 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, source_url AS feed_url FROM job_sources WHERE enabled = TRUE ORDER BY id;",
+        "options": {}
+      },
+      "id": "85b905ea-c929-4964-84fb-b8741dc02fe7",
+      "name": "Load configured sources",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feed_url }}",
+        "options": {}
+      },
+      "id": "968ee2a7-19a7-46d4-bf3d-573b2ed471f2",
+      "name": "Read job feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO job_applications (source_id, company, title, description, job_url, status, discovered_at) VALUES ($1, $2, $3, $4, $5, 'discovered', COALESCE($6::timestamptz, now())) ON CONFLICT (job_url) DO NOTHING;",
+        "options": {
+          "queryReplacement": "={{ [$('Load configured sources').item.json.id, $json.creator || $json.author || '', $json.title || 'Untitled job', $json.contentSnippet || $json.content || '', $json.link, $json.isoDate || $json.pubDate || null] }}"
+        }
+      },
+      "id": "f3f31f27-f3cb-48b4-a20f-a829e3f21e9f",
+      "name": "Save new jobs",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        900,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 3 hours": {
+      "main": [
+        [
+          {
+            "node": "Load configured sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load configured sources": {
+      "main": [
+        [
+          {
+            "node": "Read job feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read job feed": {
+      "main": [
+        [
+          {
+            "node": "Save new jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Paris",
+    "executionOrder": "v1"
+  },
+  "versionId": "31c85071-9fbc-4b32-b35a-8140b2e21751"
+}

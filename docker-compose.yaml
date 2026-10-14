@@ -70,8 +70,49 @@ services:
     volumes:
       - hf_data:/root/.cache
 
+  applications-db:
+    image: postgres:16-alpine
+    profiles: ["applications"]
+    environment:
+      POSTGRES_DB: applications
+      POSTGRES_USER: applications
+      POSTGRES_PASSWORD: ${APPLICATIONS_DB_PASSWORD:-local-applications-password}
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+    volumes:
+      - applications_db_data:/var/lib/postgresql/data
+      - ./n8n/init.sql:/docker-entrypoint-initdb.d/001_application_tracker.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U applications -d applications"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: ["applications"]
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-local-development-only-change-me}
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+    ports:
+      - "5678:5678"
+    restart: unless-stopped
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      applications-db:
+        condition: service_healthy
+
 volumes:
   postgres_data:
   chromadb_volume:
   redis_data:
   hf_data:
+  applications_db_data:
+  n8n_data:
