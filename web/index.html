@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c302b">
+    <title>Orbit | Application desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>orbit<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">PERSONAL WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item is-active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-item" href="#searches"><span class="nav-icon">⌕</span>Search targets</a>
+          <a class="nav-item" href="#applications"><span class="nav-icon">▤</span>Applications</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="capture-card">
+            <div class="capture-icon">↗</div>
+            <div class="capture-title">Capture from LinkedIn</div>
+            <p>Copy the bookmarklet, then use it on an open job detail.</p>
+            <button id="copy-bookmarklet" class="button button-outline button-small" type="button">
+              <span aria-hidden="true">▣</span> Copy bookmarklet
+            </button>
+          </div>
+          <div class="profile-row">
+            <div class="profile-avatar">A</div>
+            <div class="profile-copy"><strong>Application desk</strong><span>Local workspace</span></div>
+            <span class="online-dot" title="Local API connected"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> Applications</div>
+          <div class="topbar-right"><span id="today-label" class="today-label"></span><span class="topbar-divider"></span><span class="api-state"><i></i> Local database</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>CAREER, IN MOTION</div>
+            <h1>Your application <em>desk.</em></h1>
+          </div>
+          <button id="add-job-open" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Add a job</button>
+        </section>
+
+        <section class="metrics" aria-label="Application summary">
+          <article class="metric metric-main"><div class="metric-label">ACTIVE APPLICATIONS</div><div class="metric-bottom"><strong id="metric-active">—</strong><span class="metric-spark" aria-hidden="true">↗</span></div><div class="metric-note">Preparing, applied, and interviewing</div></article>
+          <article class="metric"><div class="metric-label">INTERVIEWS</div><div class="metric-bottom"><strong id="metric-interviews">—</strong><span class="metric-symbol symbol-coral">◎</span></div><div class="metric-note">Rounds recorded</div></article>
+          <article class="metric"><div class="metric-label">FOLLOW-UPS DUE</div><div class="metric-bottom"><strong id="metric-followups">—</strong><span class="metric-symbol symbol-amber">◷</span></div><div class="metric-note">Ready for your attention</div></article>
+          <article class="metric"><div class="metric-label">IN THE PIPELINE</div><div class="metric-bottom"><strong id="metric-total">—</strong><span class="metric-symbol symbol-green">↗</span></div><div class="metric-note">All tracked opportunities</div></article>
+        </section>
+
+        <section class="search-section" id="searches">
+          <div class="section-heading">
+            <div><div class="section-kicker">01 <span>DISCOVERY</span></div><h2>Search targets</h2></div>
+            <span class="section-side-note">Your keywords, your market</span>
+          </div>
+          <form id="search-form" class="search-form">
+            <label class="field platform-field"><span>PLATFORM</span><select id="search-platform" name="platform"><option value="linkedin">LinkedIn</option><option value="welcome_to_the_jungle">Welcome to the Jungle</option><option value="indeed">Indeed</option></select></label>
+            <label class="field keywords-field"><span>JOB TITLE OR KEYWORDS</span><input id="search-keywords" name="keywords" required maxlength="160" placeholder="e.g. Product Manager, AI"></label>
+            <label class="field location-field"><span>LOCATION</span><input id="search-location" name="location" maxlength="120" placeholder="e.g. Paris, France"></label>
+            <button class="button button-dark search-submit" type="submit">Save target <span aria-hidden="true">↗</span></button>
+          </form>
+          <div id="search-list" class="search-list" aria-live="polite"></div>
+        </section>
+
+        <section class="applications-section" id="applications">
+          <div class="section-heading applications-heading">
+            <div><div class="section-kicker">02 <span>YOUR PROCESS</span></div><h2>Applications</h2></div>
+            <div class="table-tools">
+              <label class="table-search"><span aria-hidden="true">⌕</span><input id="job-search" type="search" placeholder="Company, title, location" aria-label="Search applications"></label>
+              <label class="status-filter"><span class="sr-only">Filter status</span><select id="status-filter"><option value="">All statuses</option><option value="discovered">Discovered</option><option value="preparing">Preparing</option><option value="saved">CV ready</option><option value="applied">Applied</option><option value="interviewing">Interviewing</option><option value="rejected">Rejected</option><option value="offer">Offer</option><option value="withdrawn">Withdrawn</option></select></label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="jobs-table">
+              <thead><tr><th>ROLE</th><th>LOCATION</th><th>STATUS</th><th>INTERVIEWS</th><th>FOLLOW-UP</th><th><span class="sr-only">Open</span></th></tr></thead>
+              <tbody id="jobs-body"><tr><td colspan="6" class="table-loading">Loading applications <span class="loading-dot"></span></td></tr></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden><div class="empty-mark">✳</div><strong>No applications yet</strong><span>Start with a saved search or add a job you found.</span><button id="empty-add-job" class="button button-outline" type="button">Add a job <span aria-hidden="true">＋</span></button></div>
+          </div>
+          <div class="table-footer"><span id="job-count">0 opportunities</span><span class="footer-note">A considered next step beats a crowded list.</span></div>
+        </section>
+
+        <footer class="page-footer"><span>ORBIT APPLICATION DESK</span><span>LOCAL BY DESIGN <i></i></span></footer>
+      </main>
+    </div>
+
+    <dialog id="job-dialog" class="job-dialog">
+      <form id="job-form" class="dialog-form">
+        <div class="dialog-top"><div><div class="section-kicker">NEW OPPORTUNITY</div><h2>Add a job</h2></div><button class="icon-button" type="button" data-close="job-dialog" aria-label="Close">×</button></div>
+        <div class="dialog-fields">
+          <label class="field"><span>JOB URL</span><input name="job_url" type="url" required placeholder="https://www.linkedin.com/jobs/view/..."></label>
+          <div class="field-grid"><label class="field"><span>JOB TITLE</span><input name="title" required maxlength="200" placeholder="Senior Product Manager"></label><label class="field"><span>COMPANY</span><input name="company" maxlength="200" placeholder="Company name"></label></div>
+          <div class="field-grid"><label class="field"><span>LOCATION</span><input name="location" maxlength="160" placeholder="Paris, France"></label><label class="field"><span>PLATFORM</span><select name="source_platform"><option value="linkedin">LinkedIn</option><option value="welcome_to_the_jungle">Welcome to the Jungle</option><option value="indeed">Indeed</option><option value="other">Other</option></select></label></div>
+          <label class="field"><span>FULL JOB DESCRIPTION</span><textarea name="job_description" required rows="7" maxlength="100000" placeholder="Paste the job description"></textarea></label>
+          <label class="field"><span>CV EMPHASIS FOR THIS ROLE</span><textarea name="adaptation_notes" rows="3" maxlength="3000" placeholder="e.g. Emphasize cross-functional leadership and B2B product launches"></textarea></label>
+        </div>
+        <div class="dialog-actions"><span class="form-hint">The description is archived before CV generation.</span><button class="button button-primary" type="submit">Save and tailor CV <span aria-hidden="true">↗</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <div id="detail-content" class="detail-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

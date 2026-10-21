@@ -14,7 +14,11 @@ CREATE TABLE IF NOT EXISTS job_applications (
     company TEXT NOT NULL DEFAULT '',
     title TEXT NOT NULL,
     location TEXT NOT NULL DEFAULT '',
+    source_platform TEXT NOT NULL DEFAULT 'other',
     description TEXT NOT NULL DEFAULT '',
+    description_file_path TEXT NOT NULL DEFAULT '',
+    extracted_requirements JSONB NOT NULL DEFAULT '{}'::jsonb,
+    processing_error TEXT,
     job_url TEXT UNIQUE,
     adapted_cv_path TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'discovered'
@@ -26,6 +30,21 @@ CREATE TABLE IF NOT EXISTS job_applications (
     status_updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     rejection_reason TEXT,
     notes TEXT NOT NULL DEFAULT ''
+);
+
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS source_platform TEXT NOT NULL DEFAULT 'other';
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS description_file_path TEXT NOT NULL DEFAULT '';
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS extracted_requirements JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS processing_error TEXT;
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS adaptation_notes TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS job_searches (
+    id BIGSERIAL PRIMARY KEY,
+    platform TEXT NOT NULL CHECK (platform IN ('linkedin', 'welcome_to_the_jungle', 'indeed')),
+    keywords TEXT NOT NULL,
+    location TEXT NOT NULL DEFAULT '',
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE IF NOT EXISTS application_interviews (

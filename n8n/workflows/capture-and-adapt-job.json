@@ -1,0 +1,62 @@
+{
+  "name": "Capture and adapt selected job",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "capture-job",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "4ef40f1e-c8d9-43bd-9202-e836634d3640",
+      "name": "Capture selected job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "c27ee1d3-91e6-419c-bbc2-f36d1c6af33d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://job-api:8001/jobs/process",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body || $json }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "0a5a3340-5c6a-4b42-af61-5fd7a15c89a4",
+      "name": "Archive description and generate CV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Capture selected job": {
+      "main": [
+        [
+          {
+            "node": "Archive description and generate CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Paris",
+    "executionOrder": "v1"
+  },
+  "versionId": "cc3e4c1a-cc80-48dd-b684-40e3855e17f1"
+}

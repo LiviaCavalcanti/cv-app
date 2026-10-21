@@ -89,6 +89,32 @@ services:
       timeout: 5s
       retries: 5
 
+  job-api:
+    build: .
+    profiles: ["applications"]
+    environment:
+      APPLICATIONS_DATABASE_URL: postgresql://applications:${APPLICATIONS_DB_PASSWORD:-local-applications-password}@applications-db:5432/applications
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-mistral}
+      PORT: 8001
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./n8n/capture-linkedin-job.js:/app/n8n/capture-linkedin-job.js:ro
+    ports:
+      - "127.0.0.1:8001:8001"
+    restart: unless-stopped
+    depends_on:
+      applications-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
   n8n:
     image: n8nio/n8n:latest
     profiles: ["applications"]
@@ -101,12 +127,12 @@ services:
       GENERIC_TIMEZONE: Europe/Paris
       TZ: Europe/Paris
     ports:
-      - "5678:5678"
+      - "127.0.0.1:5678:5678"
     restart: unless-stopped
     volumes:
       - n8n_data:/home/node/.n8n
     depends_on:
-      applications-db:
+      job-api:
         condition: service_healthy
 
 volumes:

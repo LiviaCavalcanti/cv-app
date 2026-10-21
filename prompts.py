@@ -28,6 +28,44 @@ Rules:
 """
 
 
+def build_job_analysis_prompt(job: dict) -> tuple[str, str]:
+    """Extract role requirements from a saved job description as JSON."""
+    system = """You analyse job descriptions for CV tailoring.
+Extract only information explicitly stated or strongly implied by the posting.
+Do not invent requirements. Return one valid JSON object, without markdown, with:
+domain (string), seniority (string), tech_stack (array of strings),
+required_skills (array of strings), responsibilities (array of strings)."""
+    user = f"""Job title: {job.get('title', '')}
+Company: {job.get('company', '')}
+Job description:
+{job.get('job_description', '')[:16000]}
+
+Extract the role's domain, seniority, named technologies, required skills, and
+main responsibilities. Use empty strings or arrays when the posting does not
+provide the information."""
+    return system, user
+
+
+def _job_requirements(job: dict) -> str:
+    requirements = job.get("requirements") or {}
+    if not requirements:
+        return ""
+    lines = ["EXTRACTED JOB REQUIREMENTS:"]
+    for key in ("domain", "seniority", "tech_stack", "required_skills", "responsibilities"):
+        value = requirements.get(key)
+        if value:
+            formatted = ", ".join(value) if isinstance(value, list) else str(value)
+            lines.append(f"{key.replace('_', ' ').title()}: {formatted}")
+    return "\n".join(lines)
+
+
+def _adaptation_notes(job: dict) -> str:
+    notes = str(job.get("adaptation_notes", "")).strip()
+    if not notes:
+        return ""
+    return f"USER'S CV EMPHASIS FOR THIS APPLICATION (follow only when truthful):\n{notes}"
+
+
 def _similar_context(similar_jobs: list[dict], max_examples: int = 2) -> str:
     """Format similar past jobs as few-shot context."""
     if not similar_jobs:
@@ -68,7 +106,9 @@ def build_summary_prompt(
     user = f"""TARGET JOB:
         Company: {job.get('company', '')}
         Title: {job.get('title', '')}
-        Job Description (excerpt): {job.get('job_description', '')[:600]}
+        {_job_requirements(job)}
+        {_adaptation_notes(job)}
+        Job Description: {job.get('job_description', '')[:5000]}
         Company Description: {job.get('company_description', '')}
         ORIGINAL SUMMARY:
         {original_summary}
@@ -90,7 +130,9 @@ Company: {job.get('company', '')}
 Title: {job.get('title', '')}
 Domain: {job.get('domain', '')}
 Tech Stack: {job.get('tech_stack', '')}
-Job Description (excerpt): {job.get('job_description', '')[:500]}
+{_job_requirements(job)}
+{_adaptation_notes(job)}
+Job Description: {job.get('job_description', '')[:4000]}
 CV ROLE BEING ADAPTED:
 {role.get('title', '')} at {role.get('company', '')} ({role.get('period', '')})
 
@@ -115,6 +157,8 @@ Company: {job.get('company', '')}
 Title: {job.get('title', '')}
 Tech Stack: {job.get('tech_stack', '')}
 Domain: {job.get('domain', '')}
+{_job_requirements(job)}
+{_adaptation_notes(job)}
 CURRENT SKILLS (JSON):
 {skills_flat}
 
@@ -140,6 +184,8 @@ Company: {job.get('company', '')}
 Title: {job.get('title', '')}
 Tech Stack: {job.get('tech_stack', '')}
 Domain: {job.get('domain', '')}
+{_job_requirements(job)}
+{_adaptation_notes(job)}
 AVAILABLE PROJECTS:
 {projects_text}
 
@@ -159,6 +205,8 @@ Company: {job.get('company', '')}
 Title: {job.get('title', '')}
 Domain: {job.get('domain', '')}
 Tech Stack: {job.get('tech_stack', '')}
+{_job_requirements(job)}
+{_adaptation_notes(job)}
 Job Description: {job.get('job_description', '')}
 
 ADAPTED CV (plain text):

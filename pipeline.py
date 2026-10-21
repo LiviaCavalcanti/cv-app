@@ -30,6 +30,7 @@ from prompts import (
     build_skills_prompt,
     build_project_selection_prompt,
     build_quality_check_prompt,
+    build_job_analysis_prompt,
 )
 from retrieval import JobRetriever
 from renderer import render_cv
@@ -115,6 +116,34 @@ class CVAdaptationPipeline:
         for s in similar:
             print(f"  → {s.get('title')} @ {s.get('company')} (score: {s['_similarity']:.2f})")
         return similar
+
+    def prepare_job(self, job: dict) -> dict:
+        """Extract structured requirements while preserving supplied job metadata."""
+        prepared = copy.deepcopy(job)
+        if prepared.get("requirements") is not None:
+            return prepared
+
+        system_prompt, user_prompt = build_job_analysis_prompt(prepared)
+        try:
+            requirements = self.llm.complete_json(system_prompt, user_prompt)
+            if not isinstance(requirements, dict):
+                raise ValueError("Expected a JSON object")
+            for key in ("domain", "seniority"):
+                value = requirements.get(key, "")
+                requirements[key] = value if isinstance(value, str) else ""
+            for key in ("tech_stack", "required_skills", "responsibilities"):
+                value = requirements.get(key, [])
+                if isinstance(value, str):
+                    value = [item.strip() for item in value.split(",") if item.strip()]
+                requirements[key] = [str(item).strip() for item in value if str(item).strip()] if isinstance(value, list) else []
+            prepared["requirements"] = requirements
+            prepared["domain"] = prepared.get("domain") or requirements["domain"]
+            prepared["seniority"] = prepared.get("seniority") or requirements["seniority"]
+            prepared["tech_stack"] = prepared.get("tech_stack") or ", ".join(requirements["tech_stack"])
+        except (ValueError, RuntimeError) as error:
+            print(f"[Pipeline] Job requirement extraction failed ({error}); using the full description.")
+            prepared["requirements"] = {}
+        return prepared
 
     # ------------------------------------------------------------------
     # Step 2 — Adapt summary
@@ -284,6 +313,8 @@ class CVAdaptationPipeline:
               Required: company, title, job_description
         save_to_csv : whether to record this job in jobs.csv
         """
+        job = self.prepare_job(job)
+
         print(f"\n{'='*60}")
         print(f"[Pipeline] Starting adaptation for: {job.get('title')} @ {job.get('company')}")
         print(f"{'='*60}")
